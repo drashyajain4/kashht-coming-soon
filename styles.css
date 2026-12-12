@@ -62,10 +62,9 @@ body {
 /* Ambient Backdrops */
 .ambient-mesh {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
-  height: 100vh;
+  height: 100%;
   overflow: hidden;
   pointer-events: none;
   z-index: 0;
@@ -112,7 +111,13 @@ body {
   background: linear-gradient(180deg, var(--bg-greyish-top) 0%, var(--bg-greyish-mid) 60%, var(--bg-greyish-bottom) 100%);
   color: var(--text-black-deep);
   min-height: 100vh;
-  padding: 2.25rem 1.5rem 1.5rem 1.5rem;
+  min-height: 100svh;
+  min-height: 100dvh;
+  padding:
+    max(1.25rem, env(safe-area-inset-top))
+    max(1.25rem, env(safe-area-inset-right))
+    max(1.25rem, env(safe-area-inset-bottom))
+    max(1.25rem, env(safe-area-inset-left));
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -120,11 +125,11 @@ body {
 
 /* Header */
 .navbar {
-  max-width: 1200px;
+  max-width: 1280px;
   width: 100%;
   margin: 0 auto;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
 }
 
@@ -145,7 +150,7 @@ body {
 }
 
 .nav-logo-img {
-  height: clamp(26px, 3.5vw, 36px);
+  height: clamp(16px, 2.2vw, 24px);
   width: auto;
   display: block;
   object-fit: contain;
@@ -237,12 +242,12 @@ body {
 .hero-container {
   max-width: 980px;
   width: 100%;
-  margin: auto auto;
+  margin: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 3rem 0 2rem 0;
+  padding: clamp(1.25rem, 3.5vh, 2.75rem) 0;
 }
 
 .pre-launch-badge {
@@ -278,8 +283,8 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.6rem;
-  margin-bottom: 2rem;
+  gap: clamp(0.85rem, 2.4vw, 1.5rem);
+  margin-bottom: 0;
   width: 100%;
 }
 
@@ -289,11 +294,11 @@ body {
   justify-content: center;
   align-items: center;
   width: 100%;
-  margin: 0.75rem 0 1.25rem 0;
+  margin: clamp(0.1rem, 0.8vw, 0.4rem) 0;
 }
 
 .hero-brand-logo {
-  width: clamp(280px, 60vw, 680px);
+  width: clamp(235px, 74vw, 660px);
   height: auto;
   max-width: 100%;
   display: block;
@@ -328,18 +333,19 @@ body {
 /* Line 2: we value our customers */
 .tagline-phrase {
   font-family: var(--font-sans);
-  font-size: clamp(1.35rem, 3.4vw, 2.4rem);
+  font-size: clamp(0.95rem, 2.8vw, 1.85rem);
   font-weight: 400;
   font-style: italic;
   letter-spacing: 0.03em;
+  line-height: 1.35;
   color: var(--text-black-sub);
-  margin: 0.5rem 0 0.25rem 0;
+  margin: 0;
 }
 
 .tagline-phrase::before,
 .tagline-phrase::after {
   content: "—";
-  margin: 0 0.75rem;
+  margin: 0 clamp(0.4rem, 1.2vw, 0.75rem);
   opacity: 0.4;
   font-style: normal;
 }
@@ -347,13 +353,14 @@ body {
 /* Line 3: COMING SOON in bold and big letters */
 .coming-soon-heading {
   font-family: var(--font-sans);
-  font-size: clamp(2.8rem, 7.5vw, 5.8rem);
+  font-size: clamp(1.7rem, 6.4vw, 4.9rem);
   font-weight: 900;
-  letter-spacing: 0.12em;
+  letter-spacing: clamp(0.08em, 0.3vw, 0.13em);
   text-transform: uppercase;
   color: var(--text-black-deep);
-  margin: 0.4rem 0 0 0;
+  margin: clamp(0.1rem, 0.8vw, 0.4rem) 0 0 0;
   line-height: 1.05;
+  white-space: nowrap;
   position: relative;
   display: inline-block;
   background: linear-gradient(180deg, #000000 0%, #202025 100%);
@@ -364,10 +371,10 @@ body {
 .coming-soon-heading::after {
   content: "";
   display: block;
-  width: 75%;
-  height: 4px;
+  width: 72%;
+  height: clamp(3px, 0.4vw, 4px);
   background: var(--text-black-deep);
-  margin: 1rem auto 0 auto;
+  margin: clamp(0.65rem, 1.5vw, 1rem) auto 0 auto;
   border-radius: 4px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
 }
@@ -435,13 +442,15 @@ body {
 
 /* Bottom-left corner copyright / rights notice */
 .hero-footer-corner {
+  max-width: 1280px;
   width: 100%;
+  margin: 0 auto;
   text-align: left;
 }
 
 .hero-rights-text {
   font-family: var(--font-sans);
-  font-size: 0.8125rem;
+  font-size: clamp(0.75rem, 1.4vw, 0.85rem);
   font-weight: 400;
   color: var(--text-black-muted);
   letter-spacing: 0.01em;
@@ -1005,14 +1014,23 @@ body {
    RESPONSIVE STYLING
    ========================================================================== */
 
+@media (min-width: 769px) {
+  .hero-section {
+    padding: 2rem clamp(1.75rem, 3.5vw, 3rem) 1.5rem clamp(1.75rem, 3.5vw, 3rem);
+  }
+}
+
 @media (max-width: 768px) {
   .hero-section {
-    padding: 1.5rem 1rem 1.25rem 1rem;
+    padding:
+      max(1.15rem, env(safe-area-inset-top))
+      max(1.15rem, env(safe-area-inset-right))
+      max(1.15rem, env(safe-area-inset-bottom))
+      max(1.15rem, env(safe-area-inset-left));
   }
 
   .navbar {
-    flex-direction: column;
-    gap: 0.85rem;
+    justify-content: flex-start;
   }
 
   .rights-box {
@@ -1036,6 +1054,28 @@ body {
     flex-direction: column;
     text-align: center;
     gap: 1rem;
+  }
+}
+
+@media (max-height: 560px) {
+  .hero-section {
+    padding: 0.9rem 1.5rem;
+  }
+
+  .hero-container {
+    padding: 0.75rem 0;
+  }
+
+  .headline-stack {
+    gap: 0.5rem;
+  }
+
+  .hero-brand-logo {
+    width: clamp(200px, 44vw, 440px);
+  }
+
+  .coming-soon-heading {
+    font-size: clamp(1.5rem, 4.6vw, 3rem);
   }
 }
 
@@ -1082,7 +1122,7 @@ body {
 }
 
 .privacy-nav-logo {
-  height: clamp(24px, 3.5vw, 34px);
+  height: clamp(16px, 2.2vw, 22px);
   width: auto;
   display: block;
   object-fit: contain;
@@ -1226,6 +1266,10 @@ body {
 }
 
 @media (max-width: 768px) {
+  .privacy-navbar {
+    padding: 0.9rem 1rem;
+  }
+
   .policy-standalone-card {
     padding: 2rem 1.25rem;
   }
@@ -1234,5 +1278,17 @@ body {
     flex-direction: column;
     text-align: center;
     gap: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-right-actions {
+    gap: 0.45rem;
+  }
+
+  .back-home-link,
+  .print-page-btn {
+    font-size: 0.78rem;
+    padding: 0.4rem 0.75rem;
   }
 }

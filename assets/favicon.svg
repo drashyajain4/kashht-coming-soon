@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="kashht-bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#16161b"/>
+      <stop offset="100%" stop-color="#08080a"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="496" height="496" rx="108" fill="url(#kashht-bg)" stroke="#ffffff" stroke-opacity="0.13" stroke-width="3"/>
+  <path
+    d="M 126 104 L 126 408 L 192 408 L 192 302.1 Q 192 284.1 205 296.5 L 322 408 L 402 408 L 252 265 L 402 104 L 326 104 L 204.3 234.6 Q 192 247.8 192 229.8 L 192 162 Q 192 148 180.4 140.2 Z"
+    fill="#ffffff"
+  />
+</svg>

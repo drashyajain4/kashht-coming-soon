@@ -1,0 +1,12 @@
+{
+  "name": "kashht-coming-soon",
+  "version": "1.0.0",
+  "description": "KASHHT Coming Soon Landing Page",
+  "scripts": {
+    "dev": "npx --yes serve -l 3000",
+    "start": "npx --yes serve -l 3000"
+  },
+  "keywords": ["kashht", "coming-soon", "landing-page"],
+  "author": "KASHHT",
+  "license": "UNLICENSED"
+}

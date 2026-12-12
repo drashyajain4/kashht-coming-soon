@@ -112,11 +112,10 @@ body {
   background: linear-gradient(180deg, var(--bg-greyish-top) 0%, var(--bg-greyish-mid) 60%, var(--bg-greyish-bottom) 100%);
   color: var(--text-black-deep);
   min-height: 100vh;
-  padding: 2.25rem 1.5rem 4.5rem 1.5rem;
+  padding: 2.25rem 1.5rem 1.5rem 1.5rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
 }
 
 /* Header */
@@ -432,6 +431,21 @@ body {
 
 .chevron-down {
   animation: bounceChevron 1.6s infinite ease-in-out;
+}
+
+/* Bottom-left corner copyright / rights notice */
+.hero-footer-corner {
+  width: 100%;
+  text-align: left;
+}
+
+.hero-rights-text {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--text-black-muted);
+  letter-spacing: 0.01em;
+  line-height: 1.4;
 }
 
 @keyframes bounceChevron {
@@ -993,7 +1007,7 @@ body {
 
 @media (max-width: 768px) {
   .hero-section {
-    padding: 1.5rem 1rem 3.5rem 1rem;
+    padding: 1.5rem 1rem 1.25rem 1rem;
   }
 
   .navbar {
